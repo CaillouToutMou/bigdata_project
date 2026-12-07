@@ -1,0 +1,12 @@
+[project]
+name = "f1-grid-predictability"
+version = "1.0.0"
+description = "Big Data project ECE Gr11: does the starting grid decide Formula 1 races? (F1DB, S3, PySpark, DuckDB)"
+requires-python = ">=3.11"
+dependencies = [
+    # must match the Spark of the Onyxia image inseefrlab/onyxia-vscode-pyspark:py3.13.15-spark4.1.1
+    "pyspark==4.1.1",
+    "duckdb>=1.4",
+    "pandas>=2.2",
+    "pyarrow>=17",
+]
