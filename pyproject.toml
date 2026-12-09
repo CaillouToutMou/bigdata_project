@@ -4,7 +4,7 @@ version = "1.0.0"
 description = "Big Data project ECE Gr11: does the starting grid decide Formula 1 races? (F1DB, S3, PySpark, DuckDB)"
 requires-python = ">=3.11"
 dependencies = [
-    # must match the Spark of the Onyxia image inseefrlab/onyxia-vscode-pyspark:py3.13.15-spark4.1.1
+    # Python API only: at run time the Spark of the Onyxia image ($SPARK_HOME, 4.3.0 in our run) is used
     "pyspark==4.1.1",
     "duckdb>=1.4",
     "pandas>=2.2",
