@@ -1,19 +1,20 @@
 # Evidence
 
-Each screenshot shows the Onyxia namespace (`user-<username>`, printed by `echo $KUBERNETES_NAMESPACE`) and the date and time (`date` in the terminal, or the clock of the desktop). Numbered in execution order.
+Run of 7 December 2026 on Onyxia, namespace `user-a-colinet-ece`. Each screenshot shows the namespace and the date and time. The report refers to them as E01 to E11.
 
-| File | Shows | Component |
-|---|---|---|
-| `01_onyxia_service.png` | Onyxia "My Services" page with the running `vscode-pyspark` service and its image tag | Onyxia |
-| `02_download_checksums.png` | `download_raw.sh`: three `OK` checksum lines, total 4,564,283 bytes | raw data |
-| `03_s3_bronze_upload.png` | `upload_bronze.sh` output and `aws s3 ls` of the bronze prefix | S3 |
-| `04_spark_bronze_to_silver.png` | `bronze_to_silver.py` log: row counts and the quality table | Spark |
-| `05_spark_ui.png` | Spark UI, completed jobs of the run | Spark |
-| `06_spark_silver_to_gold.png` | `silver_to_gold.py` log with the `by_decade` table | Spark |
-| `07_duckdb_verification.png` | `verify_duckdb.py`: 3 × PASS and the records table | DuckDB |
-| `08_s3_processed.png` | `aws s3 ls --recursive` of `silver/`, `gold/` and `_runs/` | S3 |
-| `09_onyxia_file_explorer.png` | Onyxia file explorer on `bigdata_project/gold/csv/by_decade` | S3 |
-| `10_benchmark.png` | `benchmark.py` timings | Spark, DuckDB, pandas |
-| `11_external_check.png` | Wikipedia page confirming one record found by the pipeline, for example the lowest winning grid slot | verification |
+| File | Shows |
+|---|---|
+| `01_onyxia_service.png` | Onyxia "My services" page with the running vscode-pyspark service |
+| `02_download_s3_upload.png` | Download, SHA-256 checks and upload of the raw files to S3 bronze |
+| `04_spark_bronze_to_silver.png` | Spark job 1: row counts and quality report |
+| `05_spark_ui.png` | Spark UI with the 48 completed jobs |
+| `05b_spark_port_4040.png` | Spark driver running on port 4040 in the pod |
+| `06_spark_silver_to_gold.png` | Spark job 2: results by decade and by circuit type |
+| `07_duckdb_verification.png` | DuckDB verification: 3 checks PASS |
+| `07b_duckdb_records.png` | DuckDB: records to check against Wikipedia |
+| `08_s3_processed.png` | S3 listing of bronze, silver, gold and run logs |
+| `09_onyxia_file_explorer.png` | Onyxia file explorer on gold/csv/by_decade |
+| `10_benchmark.png` | Benchmark of Spark, DuckDB and pandas at 1x and 100x |
+| `11_external_check.png` | Wikipedia, 1983 United States Grand Prix West: Watson wins from 22nd on the grid |
 
-`benchmark_results.csv` is written by `src/benchmark.py`; the committed version comes from the Onyxia run.
+`benchmark_results.csv` is the file written by `src/benchmark.py` during that run.
