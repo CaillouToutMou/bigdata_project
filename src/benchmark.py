@@ -117,7 +117,7 @@ def main():
              .config("spark.sql.shuffle.partitions", "4").getOrCreate())
     spark.sparkContext.setLogLevel("ERROR")
     spark_start = time.perf_counter() - t0
-    log(f"Spark session start-up (paid once per job): {spark_start:.2f} s, cores={os.cpu_count()}")
+    log(f"Spark session start-up (paid once per job): {spark_start:.2f} s, cpus used=2 (node has {os.cpu_count()}), duckdb threads=2 memory_limit=1GB")
 
     rows = [("spark_session_startup", "-", round(spark_start, 3), round(spark_start, 3), "-")]
     for factor in [int(x) for x in args.scales.split(",")]:
