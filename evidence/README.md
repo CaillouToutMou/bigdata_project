@@ -18,3 +18,5 @@ Run of 7 December 2026 on Onyxia, namespace `user-a-colinet-ece`. Each screensho
 | `11_external_check.png` | Wikipedia, 1983 United States Grand Prix West: Watson wins from 22nd on the grid |
 
 `benchmark_results.csv` is the file written by `src/benchmark.py` during that run.
+
+There is no 03: the upload to S3 bronze is already shown in 02, together with the download.
